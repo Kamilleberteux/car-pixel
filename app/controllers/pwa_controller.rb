@@ -1,5 +1,5 @@
 class PwaController < ApplicationController
-  skip_before_action :authenticate_user!
+  skip_before_action :require_login
 
   def service_worker
     render template: "pwa/service_worker", layout: false, content_type: "application/javascript"
