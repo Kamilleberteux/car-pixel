@@ -1,0 +1,42 @@
+<div class="page-header">
+  <h1 class="pixel-title">◈ MON GARAGE</h1>
+  <%= link_to new_car_path, class: "btn-pixel btn-primary" do %>
+    + AJOUTER
+  <% end %>
+</div>
+
+<% if @cars.empty? %>
+  <div class="empty-state">
+    <div class="empty-car-sprite">🚗</div>
+    <p class="pixel-text">AUCUN VÉHICULE</p>
+    <p class="pixel-text--muted">Ajoutez votre première voiture !</p>
+    <%= link_to "+ AJOUTER UN VÉHICULE", new_car_path, class: "btn-pixel btn-primary btn--full" %>
+  </div>
+<% else %>
+  <div class="cars-grid">
+    <% @cars.each do |car| %>
+      <%= link_to car_path(car), class: "car-card car-card--#{car.health_level}" do %>
+        <div class="car-card__sprite">
+          <%= render "cars/pixel_car", car: car %>
+        </div>
+        <div class="car-card__info">
+          <span class="car-card__name"><%= car.name %></span>
+          <span class="car-card__sub"><%= [car.brand, car.model].compact.join(" ") %></span>
+        </div>
+        <div class="car-card__health">
+          <div class="health-bar">
+            <div class="health-bar__fill health-bar__fill--<%= car.health_level %>"
+                 style="width: <%= car.health_score %>%"></div>
+          </div>
+          <span class="health-score health-score--<%= car.health_level %>">
+            <%= car.health_score %>%
+          </span>
+        </div>
+        <% danger_count = car.upcoming_alerts.count { |a| a[:status] == :danger } %>
+        <% if danger_count > 0 %>
+          <div class="car-card__badge badge--danger">⚠ <%= danger_count %> ALERTE<%= "S" if danger_count > 1 %></div>
+        <% end %>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>

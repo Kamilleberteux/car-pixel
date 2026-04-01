@@ -1,0 +1,81 @@
+<div class="page-header">
+  <h1 class="pixel-title">◈ <%= @car.name.upcase %></h1>
+  <div class="header-actions">
+    <%= link_to "✎", edit_car_path(@car), class: "btn-pixel btn-sm" %>
+    <%= button_to "🗑", car_path(@car), method: :delete,
+          data: { confirm: "Supprimer ce véhicule ?" },
+          class: "btn-pixel btn-danger btn-sm" %>
+  </div>
+</div>
+
+<%# ── Sprite voiture ── %>
+<div class="car-showcase">
+  <%= render "cars/pixel_car", car: @car %>
+  <div class="health-bar health-bar--lg">
+    <div class="health-bar__fill health-bar__fill--<%= @car.health_level %>"
+         style="width: <%= @car.health_score %>%"></div>
+  </div>
+  <span class="health-label pixel-text--muted">ÉTAT : <%= @car.health_score %>%</span>
+</div>
+
+<%# ── Alertes ── %>
+<div class="section-title">◆ ALERTES</div>
+<div class="alerts-grid">
+  <% @alerts.each do |alert| %>
+    <div class="alert-card alert-card--<%= alert[:status] %>">
+      <span class="alert-card__label"><%= alert[:title].upcase %></span>
+      <span class="alert-card__date"><%= alert[:date].strftime("%d/%m/%Y") %></span>
+      <span class="alert-card__days alert-days--<%= alert[:status] %>">
+        ▶ <%= alert[:days] > 0 ? "#{alert[:days]}J" : "EXPIRÉ" %>
+      </span>
+    </div>
+  <% end %>
+</div>
+
+<%# ── Infos véhicule ── %>
+<div class="section-title">◆ INFOS</div>
+<div class="info-table">
+  <div class="info-row">
+    <span class="info-row__label">MARQUE / MODÈLE</span>
+    <span class="info-row__value"><%= [@car.brand, @car.model].compact.join(" ").presence || "—" %></span>
+  </div>
+  <div class="info-row">
+    <span class="info-row__label">KILOMÉTRAGE</span>
+    <span class="info-row__value"><%= @car.mileage ? "#{number_with_delimiter(@car.mileage)} km" : "—" %></span>
+  </div>
+  <div class="info-row">
+    <span class="info-row__label">DATE ACHAT</span>
+    <span class="info-row__value"><%= @car.purchase_date&.strftime("%d/%m/%Y") || "—" %></span>
+  </div>
+  <div class="info-row">
+    <span class="info-row__label">PNEUS (AV/AR)</span>
+    <span class="info-row__value">
+      <%= @car.front_snow_tires ? "❄ NEIGE" : "☀ ÉTÉ" %> /
+      <%= @car.rear_snow_tires  ? "❄ NEIGE" : "☀ ÉTÉ" %>
+    </span>
+  </div>
+</div>
+
+<%# ── Dernières interventions ── %>
+<div class="section-title section-title--with-link">
+  <span>◆ DERNIÈRES INTERVENTIONS</span>
+  <%= link_to "TOUT VOIR →", car_interventions_path(@car), class: "pixel-link" %>
+</div>
+
+<% if @interventions.empty? %>
+  <p class="pixel-text--muted" style="padding: 0 1rem 1rem;">Aucune intervention enregistrée.</p>
+<% else %>
+  <div class="interventions-list">
+    <% @interventions.each do |i| %>
+      <div class="intervention-item">
+        <span class="intervention-item__icon"><%= i.icon %></span>
+        <div class="intervention-item__info">
+          <span class="intervention-item__title"><%= i.title %></span>
+          <span class="intervention-item__meta"><%= i.done_at.strftime("%d/%m/%Y") %><%= " — #{number_to_currency(i.cost, unit: '€', format: '%n %u')}" if i.cost %></span>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% end %>
+
+<%= link_to "+ NOUVELLE INTERVENTION", new_car_intervention_path(@car), class: "btn-pixel btn-primary btn--full" %>

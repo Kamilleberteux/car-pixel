@@ -1,0 +1,39 @@
+<div class="auth-screen">
+  <h1 class="auth-title">INSCRIPTION</h1>
+
+  <%= form_with model: @user, url: register_path, local: true, class: "auth-form" do |f| %>
+    <% if @user.errors.any? %>
+      <div class="flash flash--alert">
+        <% @user.errors.full_messages.each do |msg| %>
+          <p><%= msg %></p>
+        <% end %>
+      </div>
+    <% end %>
+
+    <div class="field">
+      <%= f.label :name, "NOM" %>
+      <%= f.text_field :name, autofocus: true, autocomplete: "name" %>
+    </div>
+
+    <div class="field">
+      <%= f.label :email, "EMAIL" %>
+      <%= f.email_field :email, autocomplete: "email" %>
+    </div>
+
+    <div class="field">
+      <%= f.label :password, "MOT DE PASSE" %>
+      <%= f.password_field :password, autocomplete: "new-password" %>
+    </div>
+
+    <div class="field">
+      <%= f.label :password_confirmation, "CONFIRMATION" %>
+      <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
+    </div>
+
+    <%= f.submit "CRÉER", class: "btn-pixel" %>
+  <% end %>
+
+  <p class="auth-link">
+    Déjà un compte ? <%= link_to "SE CONNECTER", login_path %>
+  </p>
+</div>

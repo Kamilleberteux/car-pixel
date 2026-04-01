@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CarPixel">
+
+  <title>CarPixel</title>
+
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/png" href="/icon-512.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+  <%= javascript_importmap_tags %>
+    <%= javascript_importmap_tags %>
+</head>
+<body>
+
+  <% if logged_in? %>
+    <nav class="bottom-nav">
+      <%= link_to cars_path, class: "nav-btn #{controller_name == 'cars' ? 'active' : ''}" do %>
+        <span class="nav-icon">⌂</span>
+        <span>GARAGE</span>
+      <% end %>
+
+      <% if @car&.persisted? %>
+        <%= link_to edit_car_path(@car), class: "nav-btn #{action_name == 'edit' ? 'active' : ''}" do %>
+          <span class="nav-icon">✎</span>
+          <span>ÉDITER</span>
+        <% end %>
+        <%= link_to car_interventions_path(@car), class: "nav-btn #{controller_name == 'interventions' ? 'active' : ''}" do %>
+          <span class="nav-icon">◷</span>
+          <span>HISTORIQUE</span>
+        <% end %>
+      <% end %>
+    </nav>
+  <% end %>
+
+  <div class="screen-content">
+    <% flash.each do |type, message| %>
+      <div class="flash flash--<%= type %>"><%= message %></div>
+    <% end %>
+    <%= yield %>
+  </div>
+
+  <script src="/service-worker-register.js"></script>
+</body>
+</html>

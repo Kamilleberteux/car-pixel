@@ -1,0 +1,62 @@
+<%# app/views/interventions/index.html.erb %>
+<div class="page-header">
+  <h1 class="pixel-title">☰ HISTORIQUE</h1>
+  <span class="badge-sub"><%= @car.name.upcase %></span>
+</div>
+
+<% if @total_cost > 0 %>
+  <div class="cost-banner">
+    <span class="cost-banner__label">COÛT TOTAL</span>
+    <span class="cost-banner__value"><%= number_to_currency(@total_cost, unit: "€", format: "%n %u") %></span>
+  </div>
+<% end %>
+
+<div class="intervention-actions">
+  <%= link_to "+ AJOUTER UNE INTERVENTION", new_car_intervention_path(@car), class: "btn btn--primary btn--full" %>
+</div>
+
+<% if @interventions.empty? %>
+  <div class="empty-state">
+    <p class="empty-text">AUCUNE INTERVENTION</p>
+    <p class="empty-sub">Enregistrez votre première maintenance !</p>
+  </div>
+<% else %>
+  <div class="timeline">
+    <% current_year = nil %>
+    <% @interventions.each do |intervention| %>
+      <% year = intervention.done_at.year %>
+      <% if year != current_year %>
+        <div class="timeline__year">◆ <%= year %></div>
+        <% current_year = year %>
+      <% end %>
+
+      <div class="timeline__item timeline__item--<%= intervention_alert_level(intervention) %>">
+        <div class="timeline__dot"></div>
+        <div class="timeline__content">
+          <div class="timeline__top">
+            <span class="timeline__icon"><%= intervention.category_icon %></span>
+            <span class="timeline__title"><%= intervention.title %></span>
+            <span class="timeline__date"><%= intervention.done_at.strftime("%d/%m") %></span>
+          </div>
+          <div class="timeline__meta">
+            <% if intervention.garage_name.present? %>
+              <span class="timeline__garage">@ <%= intervention.garage_name %></span>
+            <% end %>
+            <% if intervention.mileage_at_intervention %>
+              <span class="timeline__km"><%= number_with_delimiter(intervention.mileage_at_intervention) %> km</span>
+            <% end %>
+            <% if intervention.cost %>
+              <span class="timeline__cost"><%= number_to_currency(intervention.cost, unit: "€", format: "%n%u") %></span>
+            <% end %>
+          </div>
+          <div class="timeline__actions">
+            <%= link_to "✎", edit_car_intervention_path(@car, intervention), class: "timeline__edit" %>
+            <%= link_to "✕", car_intervention_path(@car, intervention),
+                data: { turbo_method: :delete, turbo_confirm: "SUPPRIMER ?" },
+                class: "timeline__delete" %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% end %>

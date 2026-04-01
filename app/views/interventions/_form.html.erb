@@ -1,0 +1,62 @@
+<%# app/views/interventions/_form.html.erb %>
+<%= form_with model: [@car, intervention], class: "pixel-form" do |f| %>
+
+  <% if intervention.errors.any? %>
+    <div class="form-errors">
+      <% intervention.errors.full_messages.each do |msg| %>
+        <p class="form-error">⚠ <%= msg %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div class="form-section">
+    <div class="form-section__title">▶ INTERVENTION</div>
+
+    <div class="field">
+      <%= f.label :title, "TITRE", class: "field__label" %>
+      <%= f.text_field :title, class: "field__input", placeholder: "Ex: Vidange moteur" %>
+    </div>
+
+    <div class="field">
+      <%= f.label :category, "CATÉGORIE", class: "field__label" %>
+      <%= f.select :category,
+          Intervention::CATEGORIES.map { |c| [Intervention::CATEGORY_LABELS[c], c] },
+          { include_blank: "-- CHOISIR --" },
+          class: "field__input field__select" %>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <%= f.label :done_at, "DATE", class: "field__label" %>
+        <%= f.date_field :done_at, class: "field__input" %>
+      </div>
+      <div class="field">
+        <%= f.label :mileage_at_intervention, "KILOMÉTRAGE", class: "field__label" %>
+        <%= f.number_field :mileage_at_intervention, class: "field__input", min: 0, placeholder: "54000" %>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <%= f.label :cost, "COÛT (€)", class: "field__label" %>
+        <%= f.number_field :cost, class: "field__input", step: "0.01", min: 0, placeholder: "0.00" %>
+      </div>
+      <div class="field">
+        <%= f.label :garage_name, "GARAGE", class: "field__label" %>
+        <%= f.text_field :garage_name, class: "field__input", placeholder: "Garage Dupont" %>
+      </div>
+    </div>
+
+    <div class="field">
+      <%= f.label :notes, "NOTES", class: "field__label" %>
+      <%= f.text_area :notes, class: "field__input field__input--textarea",
+          rows: 3, placeholder: "Détails supplémentaires..." %>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <%= f.submit "★ SAUVEGARDER", class: "btn btn--primary btn--full btn--lg" %>
+    <%= link_to "◀ ANNULER", car_path(@car), class: "btn btn--ghost btn--full" %>
+  </div>
+
+<% end %>

@@ -1,0 +1,106 @@
+<%= form_with model: car, class: "pixel-form" do |f| %>
+  <% if car.errors.any? %>
+    <div class="form-errors">
+      <% car.errors.full_messages.each do |msg| %>
+        <p class="form-error">▶ <%= msg %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div class="form-section">
+    <div class="form-section__title">▶ INFOS VÉHICULE</div>
+
+    <div class="field">
+      <%= f.label :name, "NOM / SURNOM" %>
+      <%= f.text_field :name, placeholder: "Ex: Ma Peugeot" %>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <%= f.label :brand, "MARQUE" %>
+        <%= f.text_field :brand, placeholder: "Peugeot" %>
+      </div>
+      <div class="field">
+        <%= f.label :model, "MODÈLE" %>
+        <%= f.text_field :model, placeholder: "308 SW" %>
+      </div>
+    </div>
+
+    <div class="field">
+      <%= f.label :color, "COULEUR" %>
+      <%= f.select :color, Car::COLORS.map { |c| [c.upcase, c] }, {}, class: "pixel-select" %>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <%= f.label :purchase_date, "DATE ACHAT" %>
+        <%= f.date_field :purchase_date %>
+      </div>
+      <div class="field">
+        <%= f.label :production_date, "DATE PROD." %>
+        <%= f.date_field :production_date %>
+      </div>
+    </div>
+
+    <div class="field">
+      <%= f.label :mileage, "KILOMÉTRAGE" %>
+      <%= f.number_field :mileage, min: 0, placeholder: "54320" %>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <div class="form-section__title">▶ ASSURANCE & CT</div>
+
+    <div class="field">
+      <%= f.label :insurance_company, "COMPAGNIE ASSURANCE" %>
+      <%= f.text_field :insurance_company, placeholder: "Axa, MAIF..." %>
+    </div>
+    <div class="field">
+      <%= f.label :insurance_expiry, "EXPIRATION ASSURANCE" %>
+      <%= f.date_field :insurance_expiry %>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <%= f.label :last_technical_control, "DERNIER CT" %>
+        <%= f.date_field :last_technical_control %>
+      </div>
+      <div class="field">
+        <%= f.label :next_technical_control, "PROCHAIN CT" %>
+        <%= f.date_field :next_technical_control %>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <div class="form-section__title">⬤ PNEUS AVANT</div>
+    <div class="field">
+      <%= f.label :front_tires_changed_at, "DERNIER CHANGEMENT" %>
+      <%= f.date_field :front_tires_changed_at %>
+    </div>
+    <div class="field field--toggle">
+      <%= f.label :front_snow_tires, "PNEUS NEIGE ?" %>
+      <%= f.check_box :front_snow_tires, class: "pixel-toggle" %>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <div class="form-section__title">⬤ PNEUS ARRIÈRE</div>
+    <div class="field">
+      <%= f.label :rear_tires_changed_at, "DERNIER CHANGEMENT" %>
+      <%= f.date_field :rear_tires_changed_at %>
+    </div>
+    <div class="field field--toggle">
+      <%= f.label :rear_snow_tires, "PNEUS NEIGE ?" %>
+      <%= f.check_box :rear_snow_tires, class: "pixel-toggle" %>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <div class="form-section__title">▶ NOTES</div>
+    <div class="field">
+      <%= f.text_area :notes, rows: 3, placeholder: "Remarques, défauts connus..." %>
+    </div>
+  </div>
+
+  <%= f.submit car.persisted? ? "✔ SAUVEGARDER" : "✚ CRÉER LE VÉHICULE", class: "btn-pixel btn-primary btn--full btn--lg" %>
+<% end %>
